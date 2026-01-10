@@ -1,6 +1,7 @@
 import express from "express";
 import dotenv from "dotenv";
 import cors from "cors";
+import mongoose from "mongoose";
 import connectDB from "./config/db.js";
 
 import adminRoutes from "./routes/adminRoutes.js"
@@ -34,9 +35,10 @@ app.use((err, req, res, next) => {
   });
 });
 
-
-// Connect to database
-connectDB();
+// Connect to database on startup
+if (mongoose.connection.readyState === 0) {
+  connectDB();
+}
 
 // For Vercel serverless
 export default app;
